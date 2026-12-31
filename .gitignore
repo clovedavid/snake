@@ -1,0 +1,14 @@
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与依赖
+*.log
+node_modules/
+
+# 临时文件
+*.tmp
+dist/

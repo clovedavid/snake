@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>贪吃蛇 · Snake</title>
+  <style>
+    :root {
+      --bg: #12161f;
+      --panel: #1b2230;
+      --line: #2a3446;
+      --text: #e6ecf5;
+      --muted: #8a97ad;
+      --snake: #4ade80;
+      --head: #22c55e;
+      --food: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 0%, #1d2637 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    .app {
+      width: min(92vw, 440px);
+      padding: 20px 20px 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    .score {
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .score strong { color: var(--text); font-size: 18px; }
+
+    .board-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0d1119;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      background: rgba(13, 17, 25, 0.82);
+      backdrop-filter: blur(2px);
+    }
+
+    .overlay.hidden { display: none; }
+
+    .overlay h2 { margin: 0; font-size: 22px; }
+    .overlay p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    button {
+      margin-top: 6px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #0b1220;
+      background: var(--snake);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    button:hover { filter: brightness(1.08); }
+    button:active { transform: translateY(1px); }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    kbd {
+      padding: 1px 6px;
+      font-size: 11px;
+      font-family: inherit;
+      color: var(--text);
+      background: #0d1119;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>贪吃蛇</h1>
+      <span class="score">得分 <strong id="score">0</strong></span>
+    </header>
+
+    <div class="board-wrap">
+      <canvas id="board" width="400" height="400"></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="overlay-title">准备好了吗？</h2>
+        <p id="overlay-text">用方向键控制蛇吃掉食物，撞墙或撞到自己就结束。</p>
+        <button id="start-btn">开始游戏</button>
+      </div>
+    </div>
+
+    <p class="hint">
+      <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> 或 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 移动 ·
+      <kbd>空格</kbd> 暂停 / 继续 ·
+      <kbd>R</kbd> 重新开始
+    </p>
+  </main>
+
+  <script src="snake.js"></script>
+</body>
+</html>
